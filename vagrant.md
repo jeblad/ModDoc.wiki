@@ -23,7 +23,7 @@ This extension uses [Mediawiki-Vagrant](https://www.mediawiki.org/wiki/MediaWiki
 
 6. Done.
 
-This should create a working environment with `phpmd`, `phpcs`, and `phpunit`. An actual call would be `composer unit`. See `scripts` in [composer.json](https://github.com/jeblad/Katsa/blob/master/composer.json) for all calls.
+This should create a working environment with `phpmd`, `phpcs`, and `phpunit`. An actual call would be `composer unit`. See `scripts` in [composer.json](https://github.com/jeblad/ModDoc/blob/master/composer.json) for all calls.
 
 ## Role installation
 
@@ -97,7 +97,7 @@ A few pages for testing can be imported in the new instance.
 
 2. Go to the ModDoc folder and import the pages.
 
-        cd /vagrant/mediawiki/extensions/Katsa
+        cd /vagrant/mediawiki/extensions/ModDoc
         composer import
 
 3. Go to the mediawiki root, rebuild recent changes, and rebuild site stats.
