@@ -13,7 +13,7 @@ This extension uses [Mediawiki-Vagrant](https://www.mediawiki.org/wiki/MediaWiki
 
         ./setup.sh
 
-4. Enable the role for ModDoc. This pulls inn the role for Scribunto, which pulls in additional roles.
+4. Enable the role for ModDoc. (See section “Role installation”.) This pulls inn the role for Scribunto, which pulls in additional roles.
 
         vagrant roles enable moddoc
 
@@ -24,6 +24,50 @@ This extension uses [Mediawiki-Vagrant](https://www.mediawiki.org/wiki/MediaWiki
 6. Done.
 
 This should create a working environment with `phpmd`, `phpcs`, and `phpunit`. An actual call would be `composer unit`. See `scripts` in [composer.json](https://github.com/jeblad/Katsa/blob/master/composer.json) for all calls.
+
+## Role installation
+
+If the role is missing, that is `puppet/modules/role/manifests/moddoc.pp` can not be found, then create the files
+
+```pp
+# == Class: role::moddoc
+# The ModDoc extension provides functionality to make human
+# readable documentation for Lua modules, that is the Scribunto extension.
+# Such documentation can be reused through a parser function.
+class role::moddoc {
+    include ::role::scribunto
+
+    mediawiki::extension { 'ModDoc':
+        remote   => 'https://github.com/jeblad/ModDoc.git',
+        require  => Mediawiki::Extension['Scribunto'],
+        composer => true,
+    }
+
+    mediawiki::import::text { 'VagrantRoleModDoc':
+        source => 'puppet:///modules/role/moddoc/VagrantRoleModDoc.wiki',
+    }
+}
+
+```
+
+as `puppet/modules/role/manifests/moddoc.pp`, and
+
+```wiki
+'''ModDoc''' is an extension that provides code documentation for Lua modules. This makes it possible to document code in a standardized reference format, to facilitate interactive and collaborative programming.
+
+For a full Vagrant setup, see [https://jeblad.github.io/ModDoc/topics/vagrant.md.html the documentation].
+
+== See also ==
+
+* [[mw:Extension:ModDoc]] (Information)
+* [[mw:Extension:ModDoc/Glossary]] (Terms and concepts)
+* [https://github.com/jeblad/ModDoc Github: jeblad/ModDoc] (Code repository)
+* [https://jeblad.github.io/ModDoc/ Jeblad: ModDoc] (Lua documentation)
+* [https://translatewiki.net/wiki/Special:Translate/mwgithub-moddoc Translatewiki: mwgithub-moddoc] (Localization)
+
+```
+
+as `puppet/modules/role/files/moddoc/VagrantRoleModDoc.wiki`
 
 ## Extended setup
 
