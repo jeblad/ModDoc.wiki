@@ -1,4 +1,4 @@
-# Manual
+# Introduction
 
 ## Usage
 Usual call for documentation of a single module, like a replacement for the usual documentation page, would be like this
