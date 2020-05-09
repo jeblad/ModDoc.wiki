@@ -47,7 +47,6 @@ class role::moddoc {
         source => 'puppet:///modules/role/moddoc/VagrantRoleModDoc.wiki',
     }
 }
-
 ```
 
 as `puppet/modules/role/manifests/moddoc.pp`, and
@@ -64,7 +63,6 @@ For a full Vagrant setup, see [https://jeblad.github.io/ModDoc/topics/vagrant.md
 * [https://github.com/jeblad/ModDoc Github: jeblad/ModDoc] (Code repository)
 * [https://jeblad.github.io/ModDoc/ Jeblad: ModDoc] (Lua documentation)
 * [https://translatewiki.net/wiki/Special:Translate/mwgithub-moddoc Translatewiki: mwgithub-moddoc] (Localization)
-
 ```
 
 as `puppet/modules/role/files/moddoc/VagrantRoleModDoc.wiki`
